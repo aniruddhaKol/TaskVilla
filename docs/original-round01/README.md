@@ -11,7 +11,7 @@ Open `ui/index.html` in Chrome, Edge, or Firefox. Select any screen from the lef
 - `ui/index.html` — review gallery and clickable mobile preview
 - `ui/styles.css` — design system and device layouts
 - `ui/app.js` — screen mockups and demo-only interactions
-- `ui/screens/` — 14 rendered PNG screenshots at 780 × 1688 (2× 390 × 844)
+- Rendered screenshots were removed; see the current gallery in the repository README.
 - `ui/assets/` — original SVG logo, illustrations, and illustrated avatars
 - `ui/design-notes.md` — screen inventory, decisions, and review points
 

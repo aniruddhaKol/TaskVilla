@@ -8,7 +8,7 @@ Current release: **v0.58.35** (versionCode 111). Package: `app.adc.taskvilla`.
 
 ## Screenshots
 
-Fresh screenshots captured from TaskVilla v0.58.22 on the Android emulator, 3 November 2026.
+Screenshots captured from TaskVilla v0.58.35 on the Android emulator, 8 December 2026.
 
 | Home | Tasks | Task details |
 | --- | --- | --- |
@@ -16,7 +16,11 @@ Fresh screenshots captured from TaskVilla v0.58.22 on the Android emulator, 3 No
 
 | Activities — All | Activities — Upcoming | Activities — History |
 | --- | --- | --- |
-| <img src="previews/latest/activities-all.png" width="230" alt="Activity Tracker All empty state"> | <img src="previews/latest/activities-upcoming.png" width="230" alt="Activity Tracker Upcoming empty state"> | <img src="previews/latest/activities-history.png" width="230" alt="Activity Tracker History empty state"> |
+| <img src="previews/latest/activities-all.png" width="230" alt="Activity Tracker All"> | <img src="previews/latest/activities-upcoming.png" width="230" alt="Activity Tracker Upcoming empty state"> | <img src="previews/latest/activities-history.png" width="230" alt="Activity Tracker History"> |
+
+| Activity details | Interval Trend |
+| --- | --- |
+| <img src="previews/latest/activity-details.png" width="230" alt="Activity details with history"> | <img src="previews/latest/interval-trend.png" width="230" alt="Activity Interval Trend chart"> |
 
 ## Source layout
 
