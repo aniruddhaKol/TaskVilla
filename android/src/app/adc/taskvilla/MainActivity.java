@@ -38,7 +38,7 @@ public final class MainActivity extends Activity {
         getWindow().setStatusBarColor(Color.BLACK);
         getWindow().setNavigationBarColor(Color.BLACK);
         getWindow().getDecorView().setSystemUiVisibility(0);
-        WebView.setWebContentsDebuggingEnabled(true);
+        WebView.setWebContentsDebuggingEnabled((getApplicationInfo().flags&android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE)!=0);
         store=new LocalStore(this); sessions=new SecureSessionStore(this); try{api=new TaskVillaApi(this,sessions);}catch(Exception ignored){} AttachmentStore.clean(this,store.load(),new HashSet<String>()); web=new WebView(this); web.setBackgroundColor(Color.WHITE);
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setAllowFileAccess(true);
@@ -66,7 +66,17 @@ public final class MainActivity extends Activity {
                 catch(Exception e) { fileCallback=null; return false; }
             }
         });
-        setContentView(web); web.loadUrl("file:///android_asset/ui/index.html");
+        setContentView(web);
+        if(android.os.Build.VERSION.SDK_INT>=35){
+            // Android 15+ draws edge to edge: keep content clear of system bars, cutouts and keyboard, with black behind the bars.
+            getWindow().getDecorView().setBackgroundColor(Color.BLACK);
+            findViewById(android.R.id.content).setOnApplyWindowInsetsListener((v,i)->{android.graphics.Insets s=i.getInsets(android.view.WindowInsets.Type.systemBars()|android.view.WindowInsets.Type.displayCutout()|android.view.WindowInsets.Type.ime());v.setPadding(s.left,s.top,s.right,s.bottom);return android.view.WindowInsets.CONSUMED;});
+        }
+        if(android.os.Build.VERSION.SDK_INT>=33){
+            // Target 36: Android 16 no longer calls onBackPressed.
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT,this::handleBack);
+        }
+        web.loadUrl("file:///android_asset/ui/index.html");
     }
     private final class Bridge {
         @JavascriptInterface public void showDatePicker(final String fieldId,final String value) {
@@ -139,6 +149,7 @@ public final class MainActivity extends Activity {
     @Override protected void onSaveInstanceState(Bundle state){super.onSaveInstanceState(state);if(pendingExportContent!=null){state.putString("exportContent",pendingExportContent);state.putString("exportName",pendingExportName);}}
     @Override protected void onNewIntent(Intent intent){super.onNewIntent(intent);setIntent(intent);Uri uri=intent==null?null:intent.getData();if(uri!=null&&"taskvilla".equals(uri.getScheme())&&"cloud-storage-connected".equals(uri.getHost()))web.evaluateJavascript("window.refreshCloudStorage&&refreshCloudStorage(true)",null);}
     @Override protected void onActivityResult(int request,int result,Intent data){super.onActivityResult(request,result,data);if(request==43){receiveAttachments(result,data);return;}if(request==41&&fileCallback!=null){fileCallback.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(result,data));fileCallback=null;}if(request==42){final String content=pendingExportContent,name=pendingExportName;pendingExportContent=null;pendingExportName=null;if(result!=RESULT_OK||data==null||data.getData()==null){exportNotice("Export cancelled.");return;}if(content==null){exportNotice("The export was interrupted. Please try again.");return;}final Uri uri=data.getData();new Thread(()->{try(java.io.OutputStream output=getContentResolver().openOutputStream(uri,"wt")){if(output==null)throw new java.io.IOException("No output stream");output.write(content.getBytes(java.nio.charset.StandardCharsets.UTF_8));output.flush();exportNotice("Backup saved as "+name+".");}catch(Exception e){exportNotice("We couldn't save your backup. Please try again.");}}).start();}}
-    @Override public void onBackPressed() { web.evaluateJavascript("if(document.querySelector('.help-overlay')){closeTaskVillaHelp();'stay'}else if(document.querySelector('.unsaved-overlay')){TaskEditor.closeDialog();'stay'}else if(document.querySelector('.export-overlay')){closeExportOptions();'stay'}else if(document.querySelector('.list-menu-overlay')){closeListMenu();'stay'}else if(document.querySelector('.confirm-overlay')){closeConfirmation();'stay'}else if(document.querySelector('.palette-overlay')){closePalette();'stay'}else if(document.querySelector('.tracker-dropdown[open]')){document.querySelectorAll('.tracker-dropdown[open]').forEach(menu=>menu.open=false);'stay'}else if(state.screen==='home'){LocalDatabase.save(JSON.stringify({lists,tasks,state,tracker}));'exit'}else{go(document.querySelector('.mobile-header [data-go]')?.dataset.go||'home');'stay'}",value->{if("\"exit\"".equals(value))finish();}); }
+    @Override public void onBackPressed() { handleBack(); }
+    private void handleBack() { web.evaluateJavascript("if(document.querySelector('.help-overlay')){closeTaskVillaHelp();'stay'}else if(document.querySelector('.unsaved-overlay')){TaskEditor.closeDialog();'stay'}else if(document.querySelector('.export-overlay')){closeExportOptions();'stay'}else if(document.querySelector('.list-menu-overlay')){closeListMenu();'stay'}else if(document.querySelector('.confirm-overlay')){closeConfirmation();'stay'}else if(document.querySelector('.palette-overlay')){closePalette();'stay'}else if(document.querySelector('.tracker-dropdown[open]')){document.querySelectorAll('.tracker-dropdown[open]').forEach(menu=>menu.open=false);'stay'}else if(state.screen==='home'){LocalDatabase.save(JSON.stringify({lists,tasks,state,tracker}));'exit'}else{go(document.querySelector('.mobile-header [data-go]')?.dataset.go||'home');'stay'}",value->{if("\"exit\"".equals(value))finish();}); }
     @Override protected void onDestroy(){ if(fileCallback!=null)fileCallback.onReceiveValue(null);web.removeJavascriptInterface("LocalDatabase");web.destroy();store.close();super.onDestroy(); }
 }

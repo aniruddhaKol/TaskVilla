@@ -2,9 +2,9 @@
 
 Android task lists, shared tasks and personal Activity Tracker by **Aniruddha DuttaChowdhury** (ADChowdhury).
 
-Current release: **v0.58.22** (versionCode 98). Package: `app.adc.taskvilla`.
+Current release: **v0.58.35** (versionCode 111). Package: `app.adc.taskvilla`.
 
-[Download APK](https://github.com/aniruddhaKol/TaskVilla/releases/tag/v0.58.22)
+[Download APK](https://github.com/aniruddhaKol/TaskVilla/releases/tag/v0.58.35)
 
 ## Screenshots
 
@@ -36,6 +36,6 @@ Requires Android SDK platform 36/build-tools 36.0.0 and a compatible JDK. Set `J
 
 SQL source is in `supabase/migrations/`; the attachment gateway is `supabase/functions/taskvilla-attachments/index.ts`. Connector credentials, service keys, encryption keys, session tokens and signing material are not committed. Configure required secrets in Supabase's server-side environment, as referenced by the function source. Do not put provider client secrets in Android code.
 
-Open `android/assets/ui/index.html` for the UI preview. See [latest release notes](docs/releases/v0.58.22.md). Third-party attribution remains with the assets and in THIRD-PARTY-NOTICES.md.
+Open `android/assets/ui/index.html` for the UI preview. See [latest release notes](docs/releases/v0.58.35.md). Third-party attribution remains with the assets and in THIRD-PARTY-NOTICES.md.
 
 Backend deployment notes: [docs/backend](docs/backend/supabase-deployment.md). Postman: [supabase/tests/postman](supabase/tests/postman/). The root API contract is canonical; Android reads `api-config.xml`, not the duplicate contract assets. `android/assets/ui/` is the single canonical UI source; no duplicate UI directory or synchronization step is required.
