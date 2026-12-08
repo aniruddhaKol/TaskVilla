@@ -1,45 +1,88 @@
 # TaskVilla
 
-Android task lists, shared tasks and personal Activity Tracker by **Aniruddha DuttaChowdhury** (ADChowdhury).
+Android task lists, shared lists and a personal Activity Tracker by **Aniruddha DuttaChowdhury** · **ADChowdhury**.
 
-Current release: **v0.58.35** (versionCode 111). Package: `app.adc.taskvilla`.
+**Latest source version:** 0.58.35 · **Application ID:** `app.adc.taskvilla`
 
-[Download APK](https://github.com/aniruddhaKol/TaskVilla/releases/tag/v0.58.35)
+[Latest published APK](https://github.com/aniruddhaKol/TaskVilla/releases/latest) · [v0.58.35 release notes](docs/releases/v0.58.35.md)
+
+TaskVilla keeps your lists and tasks on the phone, shares chosen lists with other people by email, and tracks recurring personal activities with spending and interval trends. Wood, Stone, Brick and BookShelves themes give it a hand-made look.
 
 ## Screenshots
 
-Screenshots captured from TaskVilla v0.58.35 on the Android emulator, 8 December 2026.
+Actual v0.58.35 screens captured on the Android emulator with **test data**, in the Stone theme. Select an image to see it at full resolution.
 
-| Home | Tasks | Task details |
-| --- | --- | --- |
-| <img src="previews/latest/home.png" width="230" alt="TaskVilla home"> | <img src="previews/latest/tasks.png" width="230" alt="Tasks in a list"> | <img src="previews/latest/task-details.png" width="230" alt="Task details"> |
+| Home | Tasks |
+| --- | --- |
+| <img src="previews/latest/home.png" alt="Home with search, Planned and Favourites, Activity Tracker and My Lists" width="300"> | <img src="previews/latest/tasks.png" alt="Tasks in a shared list with drag handles, stars and attachment marker" width="300"> |
 
-| Activities — All | Activities — Upcoming | Activities — History |
-| --- | --- | --- |
-| <img src="previews/latest/activities-all.png" width="230" alt="Activity Tracker All"> | <img src="previews/latest/activities-upcoming.png" width="230" alt="Activity Tracker Upcoming empty state"> | <img src="previews/latest/activities-history.png" width="230" alt="Activity Tracker History"> |
+| Task details | Activity Tracker · All |
+| --- | --- |
+| <img src="previews/latest/task-details.png" alt="Task details with due date, reminder, tags, comments, assignee and files" width="300"> | <img src="previews/latest/activities-all.png" alt="Activity Tracker list with last and next dates and amounts" width="300"> |
+
+| Activity Tracker · Upcoming | Activity Tracker · History |
+| --- | --- |
+| <img src="previews/latest/activities-upcoming.png" alt="Upcoming activities empty state" width="300"> | <img src="previews/latest/activities-history.png" alt="History of activity entries with edit and delete controls" width="300"> |
 
 | Activity details | Interval Trend |
 | --- | --- |
-| <img src="previews/latest/activity-details.png" width="230" alt="Activity details with history"> | <img src="previews/latest/interval-trend.png" width="230" alt="Activity Interval Trend chart"> |
+| <img src="previews/latest/activity-details.png" alt="Activity details with summary and entry history" width="300"> | <img src="previews/latest/interval-trend.png" alt="Interval Trend chart with average interval, shortest and longest gaps" width="300"> |
 
-## Source layout
+## Features
 
-- `android/`: Java WebView shell, SQLite persistence, authentication/sync integration and packaged UI.
-- `android/assets/ui/`: canonical UI source, packaged directly into Android and usable for browser preview.
-- `taskvilla-api-contract/`: provider-neutral API contract, JSON Schemas, SQL migrations and API documentation.
-- `supabase/functions/`: TaskVilla cloud attachment Edge Function source. Database functions, RLS, indexes and grants are retained in the SQL migrations.
-- `docs/releases/`: release notes.
+### 📋 Lists and tasks
+- 🗂️ Lists with your own name, emoji icon and banner colour; the full Unicode emoji catalogue is searchable offline.
+- ✅ Complete, ⭐ star and ↕️ drag tasks to reorder; lists on Home can be reordered too.
+- 🔝 **Latest task on top** per list, or add new tasks at the bottom.
+- 📅 Due dates shown as dd-MMM-yyyy, 🏷️ tags, 🔔 reminder preference and 👤 assignee.
+- 💬 Notes as a comment thread, newest first, up to 280 characters each.
+- 📆 **Planned** and ⭐ **Favourites** boxes on Home collect incomplete tasks across lists.
+- 🔍 One search across tasks and lists.
+- 📋 Copy a list as plain task names, or as a table (Task Name, Due Date, Tags) for email or Excel.
 
-Tasks work locally; Supabase provides email OTP/session handling, sync and sharing. Activity Tracker and favourites are personal. Cloud attachments use the connected Google Drive or Dropbox account.
+### 🛡️ Safe editing
+- 💾 Leaving a changed task or list form offers **Discard | Save**; nothing is lost by accident.
+- 🔴 Required fields are focused with a red border until fixed.
+- 🗑️ Deleting a task, list or attachment always asks for confirmation.
 
-## Build
+### 👥 Sharing and sync
+- ✉️ Sign in with an email one-time code: no passwords, one flow for sign-in and registration.
+- 🤝 Share a list by email; owners add or remove people, and members can leave a shared list.
+- 📥 **Shared with me** shows lists other people shared with you.
+- 🔄 Sync now from Settings or pull to refresh; lists and tasks work offline and sync when you choose.
+- ⭐ Favourites and Activity Tracker stay personal.
 
-Requires Android SDK platform 36/build-tools 36.0.0 and a compatible JDK. Set `JAVA_HOME`, `SIGNING_KEYSTORE`, `SIGNING_ALIAS`, `SIGNING_STORE_PASSWORD` and `SIGNING_KEY_PASSWORD`, then run `./android/build.ps1`. Keep the original signing key for compatible updates. The published APK was copied from the existing signed local build without rebuilding.
+### 📎 Attachments
+- ☁️ Attach files through your own Google Drive or Dropbox account; file bytes are not stored on TaskVilla's server.
+- 🔢 Up to 10 files of 2 MB each per task; duplicate files in the same task are blocked.
+- 📤 Share any attachment to another app; a 📎 paperclip marks tasks with files.
 
-## Backend
+### 🏃 Activity Tracker
+- 📝 Record recurring personal activities with date, amount and note, choosing from 110 suggested titles or your own.
+- ⏭️ **Next after** 1–365 days calculates the next due date; **Upcoming** lists scheduled and overdue activities.
+- 🕘 **History** across all activities, with edit and delete for each entry.
+- 💹 **Amount spent by date** chart with Lowest, Average, Highest and Total for the last 12 months or all time.
+- 📈 **Interval Trend**: days between occurrences, average interval, shortest and longest gaps.
+- ↕️ Drag activities to reorder.
 
-SQL source is in `supabase/migrations/`; the attachment gateway is `supabase/functions/taskvilla-attachments/index.ts`. Connector credentials, service keys, encryption keys, session tokens and signing material are not committed. Configure required secrets in Supabase's server-side environment, as referenced by the function source. Do not put provider client secrets in Android code.
+### 💾 Export
+- 📦 Export all lists, tasks, comments, Activity Tracker data and preferences as **JSON** or **XML** to a location you choose.
 
-Open `android/assets/ui/index.html` for the UI preview. See [latest release notes](docs/releases/v0.58.35.md). Third-party attribution remains with the assets and in THIRD-PARTY-NOTICES.md.
+### 🎨 Look and feel
+- 🪵 Wood, 🪨 Stone, 🧱 Brick and 📚 BookShelves themes with wooden icons and bevelled buttons.
+- 📐 Consistent spacing, smooth screen transitions and reduced-motion support.
+- 📱 Android 8 and later; the phone's status and navigation bars stay untouched.
 
-Backend deployment notes: [docs/backend](docs/backend/supabase-deployment.md). Postman: [supabase/tests/postman](supabase/tests/postman/). The root API contract is canonical; Android reads `api-config.xml`, not the duplicate contract assets. `android/assets/ui/` is the single canonical UI source; no duplicate UI directory or synchronization step is required.
+## Source and build
+
+- `android/`: Java WebView shell, SQLite storage, sign-in/sync integration and the packaged UI in `android/assets/ui/` (open `index.html` for a browser preview).
+- `taskvilla-api-contract/`: API contract and JSON Schemas; `supabase/`: SQL migrations, the attachment Edge Function and [Postman tests](supabase/tests/postman/). See [backend deployment notes](docs/backend/supabase-deployment.md).
+- Build with `./android/build.ps1` using Android SDK platform 36/build-tools 36.0.0 and a compatible JDK. Keep the original signing key for compatible updates. Signing keys, service keys and provider secrets are not committed.
+
+## Attribution
+
+Roboto Mono is included under the [SIL Open Font License](android/assets/ui/assets/fonts/RobotoMono-OFL.txt). Emoji catalogue data is under the [Unicode License](android/assets/ui/assets/Unicode-LICENSE.txt). Google Drive and Dropbox marks identify the storage providers; they belong to their respective owners and do not imply endorsement. See [third-party notices](THIRD-PARTY-NOTICES.md) for provenance and remaining permissions.
+
+## License
+
+See the [TaskVilla License](LICENSE.md) (PolyForm Noncommercial 1.0.0).
