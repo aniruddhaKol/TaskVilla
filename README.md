@@ -2,9 +2,9 @@
 
 Android task lists, shared lists and a personal Activity Tracker by **Aniruddha DuttaChowdhury** · **ADChowdhury**.
 
-**Latest source version:** 0.58.35 · **Application ID:** `app.adc.taskvilla`
+**Latest source version:** 0.58.36 · **Application ID:** `app.adc.taskvilla`
 
-[Latest published APK](https://github.com/aniruddhaKol/TaskVilla/releases/latest) · [v0.58.35 release notes](docs/releases/v0.58.35.md)
+[Latest published APK](https://github.com/aniruddhaKol/TaskVilla/releases/latest) · [v0.58.36 release notes](docs/releases/v0.58.36.md)
 
 TaskVilla keeps your lists and tasks on the phone, shares chosen lists with other people by email, and tracks recurring personal activities with spending and interval trends. Wood, Stone, Brick and BookShelves themes give it a hand-made look.
 
@@ -71,13 +71,13 @@ Actual v0.58.35 screens captured on the Android emulator with **test data**, in 
 ### 🎨 Look and feel
 - 🪵 Wood, 🪨 Stone, 🧱 Brick and 📚 BookShelves themes with wooden icons and bevelled buttons.
 - 📐 Consistent spacing, smooth screen transitions and reduced-motion support.
-- 📱 Android 8 and later; the phone's status and navigation bars stay untouched.
+- 📱 Android 8 and later, portrait only; the phone's status and navigation bars stay untouched.
 
 ## Source and build
 
 - `android/`: Java WebView shell, SQLite storage, sign-in/sync integration and the packaged UI in `android/assets/ui/` (open `index.html` for a browser preview).
 - `taskvilla-api-contract/`: API contract and JSON Schemas; `supabase/`: SQL migrations, the attachment Edge Function and [Postman tests](supabase/tests/postman/). See [backend deployment notes](docs/backend/supabase-deployment.md).
-- Build with `./android/build.ps1` using Android SDK platform 36/build-tools 36.0.0 and a compatible JDK. Keep the original signing key for compatible updates. Signing keys, service keys and provider secrets are not committed.
+- Build the APK with `./android/build.ps1` (add `-Bundle` for the AAB) using Android SDK platform 36/build-tools 36.0.0 and a compatible JDK. Keep the original signing key for compatible updates. Signing keys, service keys and provider secrets are not committed.
 
 ## Attribution
 
