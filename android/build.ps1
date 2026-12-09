@@ -1,8 +1,11 @@
 # Author: Aniruddha DuttaChowdhury - ADChowdhury
 # Release build (not debuggable). Use -Bundle to build the signed .aab instead of the .apk.
-param([switch]$Bundle)
+# -DebugBuild makes a temporary debuggable APK (WebView debugging) for emulator checks only.
+param([switch]$Bundle, [switch]$DebugBuild)
 $ErrorActionPreference = 'Stop'
-$version = '0.58.36'
+$version = '0.58.41'
+$apkName = if ($DebugBuild) { "taskvilla-v$version-debug.apk" } else { "taskvilla-v$version.apk" }
+$debugArgs = @(); if ($DebugBuild) { $debugArgs = @('--debug-mode') }
 $sdkTask = if (Test-Path -LiteralPath "$env:ANDROID_SDK_ROOT\build-tools\36.0.0\aapt.exe") { $env:ANDROID_SDK_ROOT } else { Join-Path $env:LOCALAPPDATA 'Android\Sdk' }
 $buildToolsTask = Join-Path $sdkTask 'build-tools\36.0.0'
 $androidJar = "$sdkTask\platforms\android-36\android.jar"
@@ -55,14 +58,14 @@ try {
   CheckBuild 'Verify bundle'
   return
  }
- & "$buildToolsTask\aapt.exe" package -f -M AndroidManifest.xml -I $androidJar -S res -A assets -F work\unsigned.apk
+ & "$buildToolsTask\aapt.exe" package -f @debugArgs -M AndroidManifest.xml -I $androidJar -S res -A assets -F work\unsigned.apk
  CheckBuild 'Package APK'
  Push-Location work\dex
  try { & "$buildToolsTask\aapt.exe" add -f '..\unsigned.apk' classes.dex; CheckBuild 'Add DEX' } finally { Pop-Location }
  & "$buildToolsTask\zipalign.exe" -f -p 4 work\unsigned.apk work\aligned.apk
  CheckBuild 'Align APK'
- & "$buildToolsTask\apksigner.bat" sign --ks signing\taskvilla-review.keystore --ks-key-alias taskvilla-review --ks-pass pass:android --key-pass pass:android --out "releases\v$version\taskvilla-v$version.apk" work\aligned.apk
+ & "$buildToolsTask\apksigner.bat" sign --ks signing\taskvilla-review.keystore --ks-key-alias taskvilla-review --ks-pass pass:android --key-pass pass:android --out "releases\v$version\$apkName" work\aligned.apk
  CheckBuild 'Sign APK'
- & "$buildToolsTask\apksigner.bat" verify --verbose --print-certs "releases\v$version\taskvilla-v$version.apk"
+ & "$buildToolsTask\apksigner.bat" verify --verbose --print-certs "releases\v$version\$apkName"
  CheckBuild 'Verify APK'
 } finally { Pop-Location }

@@ -2,9 +2,9 @@
 
 Android task lists, shared lists and a personal Activity Tracker by **Aniruddha DuttaChowdhury** · **ADChowdhury**.
 
-**Latest source version:** 0.58.36 · **Application ID:** `app.adc.taskvilla`
+**Latest source version:** 0.58.41 · **Application ID:** `app.adc.taskvilla`
 
-[Latest published APK](https://github.com/aniruddhaKol/TaskVilla/releases/latest) · [v0.58.36 release notes](docs/releases/v0.58.36.md)
+[Latest published APK](https://github.com/aniruddhaKol/TaskVilla/releases/latest) · [v0.58.41 release notes](docs/releases/v0.58.41.md)
 
 TaskVilla keeps your lists and tasks on the phone, shares chosen lists with other people by email, and tracks recurring personal activities with spending and interval trends. Wood, Stone, Brick and BookShelves themes give it a hand-made look.
 
@@ -61,8 +61,9 @@ Actual v0.58.35 screens captured on the Android emulator with **test data**, in 
 - 📝 Record recurring personal activities with date, amount and note, choosing from 110 suggested titles or your own.
 - ⏭️ **Next after** 1–365 days calculates the next due date; **Upcoming** lists scheduled and overdue activities.
 - 🕘 **History** across all activities, with edit and delete for each entry.
-- 💹 **Amount spent by date** chart with Lowest, Average, Highest and Total for the last 12 months or all time.
-- 📈 **Interval Trend**: days between occurrences, average interval, shortest and longest gaps.
+- 💹 **Spent by date** chart with Lowest, Average, Highest and Total for the last 3, 6 or 12 months or all time.
+- 📈 **Interval Trend**: days between occurrences with shortest, longest and average gaps.
+- 👆 Tap a chart point to read its value; pinch to zoom and drag to pan.
 - ↕️ Drag activities to reorder.
 
 ### 💾 Export
