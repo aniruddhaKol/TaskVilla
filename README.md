@@ -78,7 +78,7 @@ Actual v0.58.35 screens captured on the Android emulator with **test data**, in 
 
 - `android/`: Java WebView shell, SQLite storage, sign-in/sync integration and the packaged UI in `android/assets/ui/` (open `index.html` for a browser preview).
 - `taskvilla-api-contract/`: API contract and JSON Schemas; `supabase/`: SQL migrations, the attachment Edge Function and [Postman tests](supabase/tests/postman/). See [backend deployment notes](docs/backend/supabase-deployment.md).
-- Build the APK with `./android/build.ps1` (add `-Bundle` for the AAB) using Android SDK platform 36/build-tools 36.0.0 and a compatible JDK. Keep the original signing key for compatible updates. Signing keys, service keys and provider secrets are not committed.
+- Build the APK with `./android/build.ps1` using Android SDK platform 36/build-tools 36.0.0 and a compatible JDK. Keep the original signing key for compatible updates. Signing keys, service keys and provider secrets are not committed.
 
 ## Attribution
 
