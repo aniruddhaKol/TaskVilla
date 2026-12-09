@@ -23,6 +23,7 @@ try {
   CheckBuild 'Create review signing key'
  }
  & "$buildToolsTask\aapt.exe" package -f -m -M AndroidManifest.xml -I $androidJar -S res -J src
+ CheckBuild 'Generate resources'
  & "$jdkTask\bin\javac.exe" --release 8 -classpath $androidJar -d work\classes (Get-ChildItem -LiteralPath src -Recurse -Filter '*.java' | ForEach-Object FullName)
  CheckBuild 'Compile Java'
  & "$buildToolsTask\d8.bat" --lib $androidJar --min-api 26 --output work\dex (Get-ChildItem -LiteralPath work\classes -Recurse -Filter '*.class' | ForEach-Object FullName)
